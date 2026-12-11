@@ -12,7 +12,7 @@
 ]>
 
 
-<rfc ipr="trust200902" docName="draft-bensley-rpsl-exclude-members-00" category="info" submissionType="IETF" xml:lang="en" updates="2622, 4012">
+<rfc ipr="trust200902" docName="draft-bensley-rpsl-exclude-members-01" category="std" consensus="true" submissionType="IETF" xml:lang="en" updates="2622, 4012">
   <front>
     <title abbrev="Excluding objects from RPSL sets">Explicitly excluding objects from RPSL sets</title>
 
@@ -39,7 +39,7 @@
       </address>
     </author>
 
-    <date year="2026" month="October" day="24"/>
+    <date year="2026" month="October" day="31"/>
 
     
     
@@ -48,7 +48,7 @@
     <abstract>
 
 
-<?line 42?>
+<?line 43?>
 
 <t>This document updates RFC 2622 and RFC 4012 by defining the <spanx style="verb">excl-members</spanx> attribute on the as-set and route-set classes in the Routing Policy Specification Language (RPSL). A set that references another set includes everything the referenced set contains, however deeply nested. RPSL currently has no way for the set owner to make an exception. The <spanx style="verb">excl-members</spanx> attribute lets a set owner exclude specific members, including ones brought in by a referenced set.</t>
 
@@ -63,11 +63,11 @@
   <middle>
 
 
-<?line 46?>
+<?line 47?>
 
 <section anchor="introduction"><name>Introduction</name>
 
-<t>The Routing Policy Specification Language (RPSL) <xref target="RFC2622"/> defines the as-set and route-set classes, whose objects are held in the Internet Routing Registry (IRR). A set can reference direct members, such as an AS number or IP prefix, and it can reference other sets. Those sets can reference further sets, recursively. Server and client software resolve a set by following these references until it is reduced to a set of prefixes or AS numbers. The result is used mainly to build filters on routers.</t>
+<t>The Routing Policy Specification Language (RPSL) <xref target="RFC2622"/> defines the as-set and route-set classes, whose objects are held in the Internet Routing Registry (IRR). A set can reference direct members, such as an AS number or address prefix, and it can reference other sets. Those sets can reference further sets, recursively. Server and client software resolve a set by following these references until it is reduced to a set of prefixes or AS numbers. The result is used mainly to build filters on routers.</t>
 
 <section anchor="existing-methods-of-inclusion"><name>Existing Methods of Inclusion</name>
 
@@ -115,7 +115,7 @@ However, this does not affect other sets in the hierarchy.</t>
 </section>
 <section anchor="missing-exclusion-options"><name>Missing Exclusion Options</name>
 
-<t>None of the existing options gives a set owner a way to exclude an AS number, as-set or route-set that was included recursively through <spanx style="verb">(src/mp-)members</spanx>. An owner can only control the members the object lists directly.</t>
+<t>None of the existing options gives a set owner a way to exclude an AS number, address prefix, as-set or route-set that was included recursively through <spanx style="verb">(src/mp-)members</spanx>. An owner can only control the members the object lists directly.</t>
 
 <t>Consumers encounter problems such as:</t>
 
@@ -125,7 +125,7 @@ However, this does not affect other sets in the hierarchy.</t>
   <t>A member is added whose actions violate a law, a geo-political agreement, sanctions, or a peer or upstream's terms. Peers and upstreams of the including set's owner may now forward traffic for that member. If the including set belongs to a direct peer of the consumer, the two can discuss an alternative between themselves. If the member instead sits many levels down under a peer, that peer usually cannot help, having no relationship with the member itself, and the consumer is left with fragile manual workarounds. The same applies where a peer or upstream already serves the added member directly and a regulation forbids that peer or upstream from serving it via a third party.</t>
 </list></t>
 
-<t>The <spanx style="verb">excl-members</spanx> attribute lets a set owner name AS numbers, as-sets and route-sets to exclude when its own set is resolved, including ones an included set brings in. The included set itself is unchanged. Because the attribute is published with the object rather than chosen by the consumer, every resolver that implements this document applies the same exclusions.</t>
+<t>The <spanx style="verb">excl-members</spanx> attribute lets a set owner name AS numbers, address prefixes, as-sets and route-sets to exclude when its own set is resolved, including ones an included set brings in. The included set itself is unchanged. Because the attribute is published with the object rather than chosen by the consumer, every resolver that implements this document applies the same exclusions.</t>
 
 <t><spanx style="verb">excl-members</spanx> does not change how a route is validated against a Route Origin Authorization <xref target="RFC9582"/> or an Autonomous System Provider Authorization <xref target="I-D.ietf-sidrops-aspa-verification"/>, or how the roles defined in <xref target="RFC9234"/> apply.</t>
 
@@ -153,7 +153,7 @@ appear in all capitals, as shown here.</t>
 
 <section anchor="the-as-set-class"><name>The as-set Class</name>
 
-<t>On an as-set, <spanx style="verb">excl-members</spanx> uses almost the same syntax as <spanx style="verb">members</spanx> (<xref section="5.1" sectionFormat="of" target="RFC2622"/>): one or more AS numbers or as-set primary keys. The only difference is that an as-set key <bcp14>MUST</bcp14> be prefixed with a registry name and a double colon, for example <spanx style="verb">EXAMPLE::</spanx>. This removes the ambiguity of unscoped as-set primary keys, described in <xref target="I-D.ietf-grow-rpsl-registry-scoped-members"/>.</t>
+<t>On an as-set, <spanx style="verb">excl-members</spanx> uses almost the same syntax as <spanx style="verb">members</spanx> (<xref section="5.1" sectionFormat="of" target="RFC2622"/>): one or more AS numbers or as-set primary keys. The only difference is that an as-set key <bcp14>MUST</bcp14> be prefixed with a registry name and a double colon, for example <spanx style="verb">EXAMPLE::</spanx>. This removes the ambiguity of as-set primary keys without a registry scope, described in <xref target="I-D.ietf-grow-rpsl-registry-scoped-members"/>.</t>
 
 <dl newline="true">
   <dt>Attribute:</dt>
@@ -173,7 +173,7 @@ appear in all capitals, as shown here.</t>
 </section>
 <section anchor="the-route-set-class"><name>The route-set Class</name>
 
-<t>On a route-set, <spanx style="verb">excl-members</spanx> uses syntax similar to <spanx style="verb">members</spanx> (Sections <xref target="RFC2622" section="5.2" sectionFormat="bare"/> and <xref target="RFC2622" section="5.3" sectionFormat="bare"/> of <xref target="RFC2622"/>): one or more AS numbers, as-set primary keys, or route-set primary keys. Unlike <spanx style="verb">(mp-)members</spanx>, it does not accept address prefixes, with or without a range operator. Any as-set or route-set key <bcp14>MUST</bcp14> be prefixed with a registry name and a double colon, for example <spanx style="verb">EXAMPLE::</spanx>, for the same reason as on the as-set class.</t>
+<t>On a route-set, <spanx style="verb">excl-members</spanx> uses almost the same syntax as <spanx style="verb">mp-members</spanx> (<xref section="4.2" sectionFormat="of" target="RFC4012"/>, which extends Sections <xref target="RFC2622" section="5.2" sectionFormat="bare"/> and <xref target="RFC2622" section="5.3" sectionFormat="bare"/> of <xref target="RFC2622"/>): one or more IPv4 or IPv6 address prefixes, AS numbers, as-set primary keys, or route-set primary keys. An address prefix or route-set key may be followed by a range operator. An as-set or route-set key <bcp14>MUST</bcp14> be prefixed with a registry name and a double colon, for example <spanx style="verb">EXAMPLE::</spanx>, for the same reason as on the as-set class.</t>
 
 <dl newline="true">
   <dt>Attribute:</dt>
@@ -182,7 +182,7 @@ appear in all capitals, as shown here.</t>
   </dd>
   <dt>Value:</dt>
   <dd>
-    <t>list of ([<spanx style="verb">registry-name</spanx>]::[<spanx style="verb">route-set-name</spanx>] or [<spanx style="verb">registry-name</spanx>]::[<spanx style="verb">as-set-name</spanx>] or [<spanx style="verb">as-number</spanx>] or [<spanx style="verb">registry-name</spanx>]::[<spanx style="verb">route-set-name</spanx>][<spanx style="verb">range-operator</spanx>])</t>
+    <t>list of ([<spanx style="verb">ipv4-address-prefix-range</spanx>] or [<spanx style="verb">ipv6-address-prefix-range</spanx>] or [<spanx style="verb">registry-name</spanx>]::[<spanx style="verb">route-set-name</spanx>] or [<spanx style="verb">registry-name</spanx>]::[<spanx style="verb">as-set-name</spanx>] or [<spanx style="verb">as-number</spanx>] or [<spanx style="verb">registry-name</spanx>]::[<spanx style="verb">route-set-name</spanx>][<spanx style="verb">range-operator</spanx>])</t>
   </dd>
   <dt>Type:</dt>
   <dd>
@@ -233,7 +233,7 @@ excl-members: RIPE::AS-EXAMPLE
 
 <t>Because more than one set may reference the same object, the same object can be excluded on one path and still included through a different path, where that exclusion does not exist.</t>
 
-<t>A member that joined a set through <spanx style="verb">mbrs-by-ref</spanx> and <spanx style="verb">member-of</spanx> <bcp14>MUST</bcp14> be treated the same as one listed in <spanx style="verb">members</spanx> or <spanx style="verb">mp-members</spanx>. On an as-set an excluded AS number <bcp14>MUST NOT</bcp14> be included. On a route-set this has no effect, because <spanx style="verb">excl-members</spanx> cannot name a prefix.</t>
+<t>A member that joined a set through <spanx style="verb">mbrs-by-ref</spanx> and <spanx style="verb">member-of</spanx> <bcp14>MUST</bcp14> be treated the same as one listed in <spanx style="verb">members</spanx> or <spanx style="verb">mp-members</spanx>. On an as-set, an excluded AS number <bcp14>MUST NOT</bcp14> be included. On a route-set, the resolver <bcp14>MUST NOT</bcp14> include such a prefix if there is an <spanx style="verb">excl-members</spanx> entry that names that prefix without a range operator.</t>
 
 <t>The result of resolving a set <bcp14>MUST NOT</bcp14> depend on the order in which an implementation follows references.</t>
 
@@ -247,6 +247,13 @@ excl-members: RIPE::AS-EXAMPLE
 
 <t>Where a reference names a set without a registry scope and an exclusion matches it, that reference <bcp14>MUST NOT</bcp14> be followed. The resolver <bcp14>MUST NOT</bcp14> instead resolve that reference in another registry. Doing so could contribute members that would otherwise not have been included.</t>
 
+<section anchor="matching-address-prefixes-and-range-operators"><name>Matching Address Prefixes and Range Operators</name>
+
+<t>An <spanx style="verb">excl-members</spanx> entry containing address prefix, is compared with each member as written, including any range operator. The address <bcp14>MUST</bcp14> be compared after converting it to the text representation of <xref target="RFC5952"/>, so that <spanx style="verb">2001:DB8:0::/32</spanx> and <spanx style="verb">2001:db8::/32</spanx> are equal. The prefix length and the range operator <bcp14>MUST</bcp14> be compared as written. A resolver <bcp14>MUST NOT</bcp14> evaluate range operators when comparing. This means an <spanx style="verb">excl-members</spanx> entry <spanx style="verb">192.0.2.0/24^+</spanx> excludes a member <spanx style="verb">192.0.2.0/24^+</spanx>, but not <spanx style="verb">192.0.2.0/24</spanx>, <spanx style="verb">192.0.2.0/25</spanx> or <spanx style="verb">192.0.2.0/24^24-32</spanx>, even though some of these are an equivalent notation.</t>
+
+<t>A range operator on a route-set key in <spanx style="verb">excl-members</spanx> is compared in the same way. <spanx style="verb">RIPE::RS-EXAMPLE^+</spanx> excludes a <spanx style="verb">src-members</spanx> reference written as <spanx style="verb">RIPE::RS-EXAMPLE^+</spanx>, but not one written as <spanx style="verb">RIPE::RS-EXAMPLE</spanx>.</t>
+
+</section>
 <section anchor="exclusions-on-an-as-set"><name>Exclusions on an as-set</name>
 
 <t>When <spanx style="verb">excl-members</spanx> is populated on an as-set, a resolver <bcp14>MUST NOT</bcp14> follow a reference to any as-set that <spanx style="verb">excl-members</spanx> names, and <bcp14>MUST NOT</bcp14> include any AS number it names. The exclusion covers <spanx style="verb">members</spanx> and <spanx style="verb">src-members</spanx>, on the as-set that contains it and on every as-set reached through it.</t>
@@ -284,7 +291,7 @@ source: RIPE
 </section>
 <section anchor="exclusions-on-a-route-set"><name>Exclusions on a route-set</name>
 
-<t>When <spanx style="verb">excl-members</spanx> is populated on a route-set, a resolver <bcp14>MUST NOT</bcp14> follow a reference to any as-set or route-set that <spanx style="verb">excl-members</spanx> names. A route-set reaches sets of both classes, so the exclusion covers <spanx style="verb">(mp-)members</spanx> and <spanx style="verb">src-members</spanx> on the route-set that contains it and on every route-set reached through it, and <spanx style="verb">members</spanx> and <spanx style="verb">src-members</spanx> on every as-set reached through it.</t>
+<t>When <spanx style="verb">excl-members</spanx> is populated on a route-set, a resolver <bcp14>MUST NOT</bcp14> follow a reference to any as-set or route-set that <spanx style="verb">excl-members</spanx> names, and <bcp14>MUST NOT</bcp14> include any address prefix it names. The exclusion covers <spanx style="verb">(mp-)members</spanx> and <spanx style="verb">src-members</spanx> on the route-set that contains it and on every route-set reached through it, and <spanx style="verb">members</spanx> and <spanx style="verb">src-members</spanx> on every as-set reached through it.</t>
 
 <t>Per <xref section="5.3" sectionFormat="of" target="RFC2622"/>, a <spanx style="verb">(mp-)members</spanx> or <spanx style="verb">src-members</spanx> entry naming an AS number stands for the routes originated by that AS. Where <spanx style="verb">excl-members</spanx> lists that AS number, a resolver <bcp14>MUST NOT</bcp14> expand such an entry. The resolver does not re-examine the origin of prefixes reached by other references.</t>
 
@@ -293,7 +300,7 @@ source: RIPE
 <figure title="An example route-set hierarchy" anchor="fig-route-set-unresolved"><sourcecode type="rpsl"><![CDATA[
 route-set: RS-EXAMPLE-A1
 members: 192.0.2.0/25, RS-EXAMPLE-B1
-excl-members: RIPE::RS-EXAMPLE-C2
+excl-members: RIPE::RS-EXAMPLE-C2, 192.0.2.128/25
 source: ARIN
 
 route-set: RS-EXAMPLE-B1
@@ -311,11 +318,12 @@ mp-members: 2001:db8:8000::/33
 source: RIPE
 ]]></sourcecode></figure>
 
-<t>The members of RS-EXAMPLE-A1, accounting for <spanx style="verb">excl-members</spanx>, are 192.0.2.0/25, 192.0.2.128/25 and 2001:db8::/33.</t>
+<t>The members of RS-EXAMPLE-A1, accounting for <spanx style="verb">excl-members</spanx>, are 192.0.2.0/25 and 2001:db8::/33.</t>
 
 <t><list style="symbols">
   <t>2001:db8:8000::/33 is not included. RS-EXAMPLE-B1 scopes its reference with <spanx style="verb">src-members: RIPE::RS-EXAMPLE-C2</spanx>, which matches the <spanx style="verb">excl-members</spanx> entry on RS-EXAMPLE-A1 exactly, with both registry scopes present.</t>
   <t>RS-EXAMPLE-C1 references RS-EXAMPLE-C2 as well, without a scope. That reference is compared against the <spanx style="verb">excl-members</spanx> entry with the registry scope removed, so it matches and is excluded too.</t>
+  <t>192.0.2.128/25 is not included. RS-EXAMPLE-C1 lists it as a member, written exactly as the <spanx style="verb">excl-members</spanx> entry on RS-EXAMPLE-A1. Had RS-EXAMPLE-C1 written it as <spanx style="verb">192.0.2.128/25^+</spanx>, or covered it in a <spanx style="verb">192.0.2.0/24^+</spanx> entry, the exclusion would not have matched.</t>
 </list></t>
 
 </section>
@@ -441,6 +449,19 @@ document.</t>
   </front>
   <seriesInfo name="RFC" value="4012"/>
   <seriesInfo name="DOI" value="10.17487/RFC4012"/>
+</reference>
+<reference anchor="RFC5952">
+  <front>
+    <title>A Recommendation for IPv6 Address Text Representation</title>
+    <author fullname="S. Kawamura" initials="S." surname="Kawamura"/>
+    <author fullname="M. Kawashima" initials="M." surname="Kawashima"/>
+    <date month="August" year="2010"/>
+    <abstract>
+      <t>As IPv6 deployment increases, there will be a dramatic increase in the need to use IPv6 addresses in text. While the IPv6 address architecture in Section 2.2 of RFC 4291 describes a flexible model for text representation of an IPv6 address, this flexibility has been causing problems for operators, system engineers, and users. This document defines a canonical textual representation format. It does not define a format for internal storage, such as within an application or database. It is expected that the canonical format will be followed by humans and systems when representing IPv6 addresses as text, but all implementations must accept and be able to handle any legitimate RFC 4291 format. [STANDARDS-TRACK]</t>
+    </abstract>
+  </front>
+  <seriesInfo name="RFC" value="5952"/>
+  <seriesInfo name="DOI" value="10.17487/RFC5952"/>
 </reference>
 
 <reference anchor="I-D.ietf-grow-rpsl-registry-scoped-members">
@@ -612,155 +633,164 @@ document.</t>
   </back>
 
 <!-- ##markdown-source:
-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
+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
+8hWoVQAA
 
 -->
 
