@@ -39,7 +39,7 @@
       </address>
     </author>
 
-    <date year="2026" month="October" day="31"/>
+    <date year="2026" month="December" day="11"/>
 
     
     
@@ -197,13 +197,13 @@ appear in all capitals, as shown here.</t>
 
 <section anchor="registry-scopes-and-duplicate-keys"><name>Registry Scopes and Duplicate Keys</name>
 
-<t>Every reference to an as-set or route-set in <spanx style="verb">excl-members</spanx> <bcp14>MUST</bcp14> contain a registry scope. AS numbers are globally unique and are written without one. IRR registry software <bcp14>MUST</bcp14> reject an <spanx style="verb">excl-members</spanx> attribute containing two keys that are identical once their registry scopes are removed:</t>
+<t>Every reference to an as-set or route-set in <spanx style="verb">excl-members</spanx> <bcp14>MUST</bcp14> contain a registry scope. AS numbers are globally unique and are written without one. An <spanx style="verb">excl-members</spanx> attribute <bcp14>MAY</bcp14> contain multiple keys that are identical with their registry scopes removed:</t>
 
-<figure title="Invalid object fragment using multiple registry scopes with the same RPSL primary key" anchor="fig-invalid-duplicate-keys"><sourcecode type="rpsl"><![CDATA[
+<figure title="Valid object fragment using multiple registry scopes with the same RPSL primary key" anchor="fig-scoped-duplicate-keys"><sourcecode type="rpsl"><![CDATA[
 excl-members: RIPE::AS-EXAMPLE, ARIN::AS-EXAMPLE
 ]]></sourcecode></figure>
 
-<t>If this were allowed, the two entries would refer to two different sets, whereas <spanx style="verb">(mp-)members</spanx> can only hold one <spanx style="verb">AS-EXAMPLE</spanx>, leaving it ambiguous which set the exclusion refers to.</t>
+<t>Each exclusion applies only to the named registry. Resolvers compare an <spanx style="verb">excl-members</spanx> key against the registry and primary key of the object a reference resolves to, as described in <xref target="resolver"/>.</t>
 
 <t>IRR registry software <bcp14>MUST</bcp14> also reject an object where <spanx style="verb">excl-members</spanx> and <spanx style="verb">src-members</spanx> contain an identical key with an identical registry scope:</t>
 
@@ -227,7 +227,7 @@ excl-members: RIPE::AS-EXAMPLE
 </section>
 </section>
 </section>
-<section anchor="resolver-behaviour"><name>Resolver Behaviour</name>
+<section anchor="resolver"><name>Resolver Behaviour</name>
 
 <t>The <spanx style="verb">excl-members</spanx> value applies to everything reached through the set that contains it, down the tree. That means a set is resolved under its own exclusions and those of every object on the way to it, from the viewpoint of the set requested by the consumer. A member named by any of the exclusions <bcp14>MUST</bcp14> be ignored by the resolver.</t>
 
@@ -237,15 +237,17 @@ excl-members: RIPE::AS-EXAMPLE
 
 <t>The result of resolving a set <bcp14>MUST NOT</bcp14> depend on the order in which an implementation follows references.</t>
 
-<t>An <spanx style="verb">excl-members</spanx> key that names an as-set or route-set contains a registry scope.</t>
+<t>When considering if an as-set or route-set is excluded, a resolver compares the registry and primary key:</t>
 
 <t><list style="numbers" type="1">
-  <t>A key that contains no registry scope, in <spanx style="verb">members</spanx> or <spanx style="verb">mp-members</spanx>, <bcp14>MUST</bcp14> be compared against the <spanx style="verb">excl-members</spanx> key with that key's scope removed.</t>
-  <t>A registry-scoped key in <spanx style="verb">src-members</spanx> (<xref target="I-D.ietf-grow-rpsl-registry-scoped-members"/>) <bcp14>MUST</bcp14> match a registry-scoped <spanx style="verb">excl-members</spanx> key exactly, with neither scope removed.</t>
-  <t>Where <spanx style="verb">src-members</spanx> and <spanx style="verb">members</spanx> or <spanx style="verb">mp-members</spanx> on the same object define the same key, once the scope is stripped from the <spanx style="verb">src-members</spanx> entry, the <spanx style="verb">src-members</spanx> key <bcp14>MUST</bcp14> be compared against <spanx style="verb">excl-members</spanx> with both scopes present, and takes precedence over the <spanx style="verb">members</spanx> or <spanx style="verb">mp-members</spanx> entry.</t>
+  <t>A registry-scoped key in <spanx style="verb">src-members</spanx> (<xref target="I-D.ietf-grow-rpsl-registry-scoped-members"/>) <bcp14>MUST</bcp14> match a registry-scoped <spanx style="verb">excl-members</spanx> key exactly.</t>
+  <t>An <spanx style="verb">(mp-)members</spanx> entry has no registry scope. To match it, a resolver <bcp14>MUST</bcp14> follow its established source preference to determine from which source it would include it, and then compare that to the exclusions.</t>
+  <t>Where <spanx style="verb">src-members</spanx> and <spanx style="verb">(mp-)members</spanx> on the same object list the same primary key, only the <spanx style="verb">src-members</spanx> entry is included, as required by <xref target="I-D.ietf-grow-rpsl-registry-scoped-members"/>, and only it is compared against <spanx style="verb">excl-members</spanx>.</t>
 </list></t>
 
-<t>Where a reference names a set without a registry scope and an exclusion matches it, that reference <bcp14>MUST NOT</bcp14> be followed. The resolver <bcp14>MUST NOT</bcp14> instead resolve that reference in another registry. Doing so could contribute members that would otherwise not have been included.</t>
+<t>When a reference matches an exclusion, it <bcp14>MUST NOT</bcp14> be followed. The resolver <bcp14>MUST NOT</bcp14> instead attempt to resolve that reference in another registry.</t>
+
+<t>A set that exists under the same primary key in several registries is therefore only excluded for the registries that <spanx style="verb">excl-members</spanx> explicitly lists. An exclusion of <spanx style="verb">IRR-A::AS-EXAMPLE</spanx> has no effect on a reference that, under the resolver's source order, resolves to <spanx style="verb">AS-EXAMPLE</spanx> in IRR-B.</t>
 
 <section anchor="matching-address-prefixes-and-range-operators"><name>Matching Address Prefixes and Range Operators</name>
 
@@ -322,8 +324,7 @@ source: RIPE
 
 <t><list style="symbols">
   <t>2001:db8:8000::/33 is not included. RS-EXAMPLE-B1 scopes its reference with <spanx style="verb">src-members: RIPE::RS-EXAMPLE-C2</spanx>, which matches the <spanx style="verb">excl-members</spanx> entry on RS-EXAMPLE-A1 exactly, with both registry scopes present.</t>
-  <t>RS-EXAMPLE-C1 references RS-EXAMPLE-C2 as well, without a scope. That reference is compared against the <spanx style="verb">excl-members</spanx> entry with the registry scope removed, so it matches and is excluded too.</t>
-  <t>192.0.2.128/25 is not included. RS-EXAMPLE-C1 lists it as a member, written exactly as the <spanx style="verb">excl-members</spanx> entry on RS-EXAMPLE-A1. Had RS-EXAMPLE-C1 written it as <spanx style="verb">192.0.2.128/25^+</spanx>, or covered it in a <spanx style="verb">192.0.2.0/24^+</spanx> entry, the exclusion would not have matched.</t>
+  <t>RS-EXAMPLE-C1 references RS-EXAMPLE-C2 as well, without a scope. That reference resolves to the RS-EXAMPLE-C2 object in RIPE, which matches the <spanx style="verb">excl-members</spanx> entry, so it is excluded too. Had the resolver preferred an RS-EXAMPLE-C2 in another registry, that reference would not have been excluded.</t>
 </list></t>
 
 </section>
@@ -473,7 +474,7 @@ document.</t>
       <author fullname="James Bensley" initials="J." surname="Bensley">
          <organization>Inter.link GmbH</organization>
       </author>
-      <date day="22" month="April" year="2026"/>
+      <date day="31" month="October" year="2026"/>
       <abstract>
 	 <t>   This document updates RFC2622 and RFC4012 by specifying src-members,
    a new attribute on as-set and route-set objects in the Routing Policy
@@ -485,7 +486,7 @@ document.</t>
 	 </t>
       </abstract>
    </front>
-   <seriesInfo name="Internet-Draft" value="draft-ietf-grow-rpsl-registry-scoped-members-00"/>
+   <seriesInfo name="Internet-Draft" value="draft-ietf-grow-rpsl-registry-scoped-members-01"/>
    
 </reference>
 <reference anchor="RFC2119">
@@ -558,7 +559,7 @@ document.</t>
 
 <reference anchor="I-D.ietf-sidrops-aspa-verification">
    <front>
-      <title>BGP AS_PATH Verification Based on Autonomous System Provider Authorization (ASPA) Objects</title>
+      <title>BGP AS_PATH Validation Based on Autonomous System Provider Authorization (ASPA) Objects</title>
       <author fullname="Alexander Azimov" initials="A." surname="Azimov">
          <organization>Yandex</organization>
       </author>
@@ -577,19 +578,19 @@ document.</t>
       <author fullname="Kotikalapudi Sriram" initials="K." surname="Sriram">
          <organization>USA National Institute of Standards and Technology</organization>
       </author>
-      <date day="16" month="October" year="2026"/>
+      <date day="6" month="December" year="2026"/>
       <abstract>
 	 <t>   This document describes procedures that make use of Autonomous System
    Provider Authorization (ASPA) objects in the Resource Public Key
-   Infrastructure (RPKI) to verify the Border Gateway Protocol (BGP)
-   AS_PATH attribute of advertised routes.  This AS_PATH verification
+   Infrastructure (RPKI) to validate the Border Gateway Protocol (BGP)
+   AS_PATH attribute of advertised routes.  This AS_PATH validation
    enhances routing security by adding means to detect and mitigate
    route leaks and AS_PATH manipulations.
 
 	 </t>
       </abstract>
    </front>
-   <seriesInfo name="Internet-Draft" value="draft-ietf-sidrops-aspa-verification-29"/>
+   <seriesInfo name="Internet-Draft" value="draft-ietf-sidrops-aspa-verification-33"/>
    
 </reference>
 
@@ -633,164 +634,164 @@ document.</t>
   </back>
 
 <!-- ##markdown-source:
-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
-8hWoVQAA
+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
+AoST/S8yElsgpFUAAA==
 
 -->
 
