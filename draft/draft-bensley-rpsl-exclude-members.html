@@ -22,9 +22,9 @@
     Jinja2 3.1.6
     lxml 6.2.1
     natsort 8.4.0
-    platformdirs 4.14.10
+    platformdirs 4.15.1
     pycountry 26.2.16
-    PyYAML 6.0.4
+    PyYAML 6.0.5
     requests 2.34.2
     wcwidth 0.9.6
 -->
@@ -1228,7 +1228,7 @@ li > p:last-of-type:only-child {
 </tr></thead>
 <tfoot><tr>
 <td class="left">Bensley &amp; Romijn</td>
-<td class="center">Expires 14 June 2027</td>
+<td class="center">Expires 19 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1244,12 +1244,12 @@ li > p:last-of-type:only-child {
 <a href="https://www.rfc-editor.org/rfc/rfc2622" class="eref">2622</a>, <a href="https://www.rfc-editor.org/rfc/rfc4012" class="eref">4012</a> (if approved)</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-12-11" class="published">11 December 2026</time>
+<time datetime="2026-12-16" class="published">16 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Standards Track</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-06-14">14 June 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-19">19 June 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1287,7 +1287,7 @@ li > p:last-of-type:only-child {
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 14 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 19 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1529,7 +1529,7 @@ appear in all capitals, as shown here.<a href="#section-1.5-1" class="pilcrow">�
         <h3 id="name-the-as-set-class">
 <a href="#section-2.1" class="section-number selfRef">2.1. </a><a href="#name-the-as-set-class" class="section-name selfRef">The as-set Class</a>
         </h3>
-<p id="section-2.1-1">On an as-set, <code>excl-members</code> uses almost the same syntax as <code>members</code> (<span><a href="https://rfc-editor.org/rfc/rfc2622#section-5.1" class="relref">Section 5.1</a> of [<a href="#RFC2622" class="cite xref">RFC2622</a>]</span>): one or more AS numbers or as-set primary keys. The only difference is that an as-set key <span class="bcp14">MUST</span> be prefixed with a registry name and a double colon, for example <code>EXAMPLE::</code>. This removes the ambiguity of as-set primary keys without a registry scope, described in <span>[<a href="#I-D.ietf-grow-rpsl-registry-scoped-members" class="cite xref">I-D.ietf-grow-rpsl-registry-scoped-members</a>]</span>.<a href="#section-2.1-1" class="pilcrow">¶</a></p>
+<p id="section-2.1-1">On an as-set, <code>excl-members</code> uses almost the same syntax as <code>members</code> (<span><a href="https://rfc-editor.org/rfc/rfc2622#section-5.1" class="relref">Section 5.1</a> of [<a href="#RFC2622" class="cite xref">RFC2622</a>]</span>): one or more AS numbers or as-set primary keys. The only difference is that an as-set key <span class="bcp14">MUST</span> be prefixed with a registry name and a double colon, for example <code>EXAMPLE::</code>. This removes the ambiguity of as-set primary keys without a registry scope, described in <span>[<a href="#I-D.ietf-grow-rpsl-registry-scoped-members" class="cite xref">I-D.ietf-grow-rpsl-registry-scoped-members</a>]</span>. The registry name <span class="bcp14">MAY</span> instead be the wildcard <code>*</code>, for example <code>*::AS-EXAMPLE</code>, which excludes the named as-set in every registry (<a href="#wildcard" class="auto internal xref">Section 2.3.1</a>).<a href="#section-2.1-1" class="pilcrow">¶</a></p>
 <span class="break"></span><dl class="dlNewline" id="section-2.1-2">
           <dt id="section-2.1-2.1">Attribute:</dt>
           <dd style="margin-left: 1.5em" id="section-2.1-2.2">
@@ -1554,7 +1554,7 @@ appear in all capitals, as shown here.<a href="#section-1.5-1" class="pilcrow">�
         <h3 id="name-the-route-set-class">
 <a href="#section-2.2" class="section-number selfRef">2.2. </a><a href="#name-the-route-set-class" class="section-name selfRef">The route-set Class</a>
         </h3>
-<p id="section-2.2-1">On a route-set, <code>excl-members</code> uses almost the same syntax as <code>mp-members</code> (<span><a href="https://rfc-editor.org/rfc/rfc4012#section-4.2" class="relref">Section 4.2</a> of [<a href="#RFC4012" class="cite xref">RFC4012</a>]</span>, which extends Sections <a href="https://rfc-editor.org/rfc/rfc2622#section-5.2" class="relref">5.2</a> and <a href="https://rfc-editor.org/rfc/rfc2622#section-5.3" class="relref">5.3</a> of <span>[<a href="#RFC2622" class="cite xref">RFC2622</a>]</span>): one or more IPv4 or IPv6 address prefixes, AS numbers, as-set primary keys, or route-set primary keys. An address prefix or route-set key may be followed by a range operator. An as-set or route-set key <span class="bcp14">MUST</span> be prefixed with a registry name and a double colon, for example <code>EXAMPLE::</code>, for the same reason as on the as-set class.<a href="#section-2.2-1" class="pilcrow">¶</a></p>
+<p id="section-2.2-1">On a route-set, <code>excl-members</code> uses almost the same syntax as <code>mp-members</code> (<span><a href="https://rfc-editor.org/rfc/rfc4012#section-4.2" class="relref">Section 4.2</a> of [<a href="#RFC4012" class="cite xref">RFC4012</a>]</span>, which extends Sections <a href="https://rfc-editor.org/rfc/rfc2622#section-5.2" class="relref">5.2</a> and <a href="https://rfc-editor.org/rfc/rfc2622#section-5.3" class="relref">5.3</a> of <span>[<a href="#RFC2622" class="cite xref">RFC2622</a>]</span>): one or more IPv4 or IPv6 address prefixes, AS numbers, as-set primary keys, or route-set primary keys. An address prefix or route-set key may be followed by a range operator. An as-set or route-set key <span class="bcp14">MUST</span> be prefixed with a registry name and a double colon, for example <code>EXAMPLE::</code>, for the same reason as on the as-set class. As on the as-set class, the registry name <span class="bcp14">MAY</span> instead be the wildcard <code>*</code>, for example <code>*::RS-EXAMPLE</code> (<a href="#wildcard" class="auto internal xref">Section 2.3.1</a>).<a href="#section-2.2-1" class="pilcrow">¶</a></p>
 <span class="break"></span><dl class="dlNewline" id="section-2.2-2">
           <dt id="section-2.2-2.1">Attribute:</dt>
           <dd style="margin-left: 1.5em" id="section-2.2-2.2">
@@ -1580,12 +1580,12 @@ appear in all capitals, as shown here.<a href="#section-1.5-1" class="pilcrow">�
 <a href="#section-2.3" class="section-number selfRef">2.3. </a><a href="#name-attribute-validation" class="section-name selfRef">Attribute Validation</a>
         </h3>
 <p id="section-2.3-1">When an authoritative IRR registry processes the creation or update of an as-set or route-set with an <code>excl-members</code> attribute, it <span class="bcp14">MUST</span> validate the attribute's contents.<a href="#section-2.3-1" class="pilcrow">¶</a></p>
-<div id="registry-scopes-and-duplicate-keys">
+<div id="wildcard">
 <section id="section-2.3.1">
           <h4 id="name-registry-scopes-and-duplica">
 <a href="#section-2.3.1" class="section-number selfRef">2.3.1. </a><a href="#name-registry-scopes-and-duplica" class="section-name selfRef">Registry Scopes and Duplicate Keys</a>
           </h4>
-<p id="section-2.3.1-1">Every reference to an as-set or route-set in <code>excl-members</code> <span class="bcp14">MUST</span> contain a registry scope. AS numbers are globally unique and are written without one. An <code>excl-members</code> attribute <span class="bcp14">MAY</span> contain multiple keys that are identical with their registry scopes removed:<a href="#section-2.3.1-1" class="pilcrow">¶</a></p>
+<p id="section-2.3.1-1">Every reference to an as-set or route-set in <code>excl-members</code> <span class="bcp14">MUST</span> contain a registry scope. AS numbers and address prefixes are globally unique, so they are always written without a registry scope. An <code>excl-members</code> attribute <span class="bcp14">MAY</span> contain multiple keys that are identical with their registry scopes removed:<a href="#section-2.3.1-1" class="pilcrow">¶</a></p>
 <span id="name-valid-object-fragment-using"></span><div id="fig-scoped-duplicate-keys">
 <figure id="figure-2">
             <div class="lang-rpsl sourcecode" id="section-2.3.1-2.1">
@@ -1598,21 +1598,61 @@ excl-members: RIPE::AS-EXAMPLE, ARIN::AS-EXAMPLE
             </figcaption></figure>
 </div>
 <p id="section-2.3.1-3">Each exclusion applies only to the named registry. Resolvers compare an <code>excl-members</code> key against the registry and primary key of the object a reference resolves to, as described in <a href="#resolver" class="auto internal xref">Section 3</a>.<a href="#section-2.3.1-3" class="pilcrow">¶</a></p>
-<p id="section-2.3.1-4">IRR registry software <span class="bcp14">MUST</span> also reject an object where <code>excl-members</code> and <code>src-members</code> contain an identical key with an identical registry scope:<a href="#section-2.3.1-4" class="pilcrow">¶</a></p>
-<span id="name-invalid-object-fragment-inc"></span><div id="fig-invalid-same-key">
+<p id="section-2.3.1-4">The registry scope <span class="bcp14">MAY</span> instead be the wildcard <code>*</code>, which excludes the named as-set or route-set in every registry:<a href="#section-2.3.1-4" class="pilcrow">¶</a></p>
+<span id="name-valid-object-fragment-exclu"></span><div id="fig-wildcard">
 <figure id="figure-3">
             <div class="lang-rpsl sourcecode" id="section-2.3.1-5.1">
+<pre>
+excl-members: *::AS-EXAMPLE
+</pre>
+</div>
+<figcaption><a href="#figure-3" class="selfRef">Figure 3</a>:
+<a href="#name-valid-object-fragment-exclu" class="selfRef">Valid object fragment excluding an as-set in every registry</a>
+            </figcaption></figure>
+</div>
+<p id="section-2.3.1-6">If an <code>excl-members</code> attribute contains a wildcard entry, it <span class="bcp14">MUST NOT</span> also contain another entry for the same primary key with any other registry scope, because the wildcard already covers every registry:<a href="#section-2.3.1-6" class="pilcrow">¶</a></p>
+<span id="name-invalid-object-fragment-com"></span><div id="fig-invalid-wildcard-duplicate">
+<figure id="figure-4">
+            <div class="lang-rpsl sourcecode" id="section-2.3.1-7.1">
+<pre>
+excl-members: *::AS-EXAMPLE, RIPE::AS-EXAMPLE
+</pre>
+</div>
+<figcaption><a href="#figure-4" class="selfRef">Figure 4</a>:
+<a href="#name-invalid-object-fragment-com" class="selfRef">Invalid object fragment combining a wildcard with another entry for the same RPSL primary key</a>
+            </figcaption></figure>
+</div>
+<p id="section-2.3.1-8">IRR registry software <span class="bcp14">MUST</span> also reject an object where <code>excl-members</code> and <code>src-members</code> contain an identical key with an identical registry scope, or where <code>excl-members</code> contains a wildcard entry and <code>src-members</code> or <code>(mp-)members</code> on the same object includes the same primary key. In other words, an object cannot include a member and then immediately exclude it:<a href="#section-2.3.1-8" class="pilcrow">¶</a></p>
+<span id="name-invalid-object-fragment-inc"></span><div id="fig-invalid-same-key">
+<figure id="figure-5">
+            <div class="lang-rpsl sourcecode" id="section-2.3.1-9.1">
 <pre>
 members: AS-EXAMPLE
 src-members: RIPE::AS-EXAMPLE
 excl-members: RIPE::AS-EXAMPLE
 </pre>
 </div>
-<figcaption><a href="#figure-3" class="selfRef">Figure 3</a>:
+<figcaption><a href="#figure-5" class="selfRef">Figure 5</a>:
 <a href="#name-invalid-object-fragment-inc" class="selfRef">Invalid object fragment including and excluding the same scoped key</a>
             </figcaption></figure>
 </div>
-<p id="section-2.3.1-6">This object would include a member and immediately exclude it again, which is meaningless and likely a mistake. The same key with different registry scopes is permitted, e.g. <code>src-members: RIPE::AS-EXAMPLE</code> with <code>excl-members: ARIN::AS-EXAMPLE</code>.<a href="#section-2.3.1-6" class="pilcrow">¶</a></p>
+<p id="section-2.3.1-10">The same key with different registry scopes is permitted, e.g. <code>src-members: RIPE::AS-EXAMPLE</code> with <code>excl-members: ARIN::AS-EXAMPLE</code>.<a href="#section-2.3.1-10" class="pilcrow">¶</a></p>
+<p id="section-2.3.1-11">An <code>excl-members</code> entry <span class="bcp14">MUST NOT</span> name the object's own primary key, neither with the object's own source as the registry scope nor with the wildcard <code>*</code>. In other words, an object cannot exclude itself:<a href="#section-2.3.1-11" class="pilcrow">¶</a></p>
+<span id="name-invalid-object-excluding-it"></span><div id="fig-invalid-self-exclusion">
+<figure id="figure-6">
+            <div class="lang-rpsl sourcecode" id="section-2.3.1-12.1">
+<pre>
+as-set: AS-EXAMPLE
+excl-members: *::AS-EXAMPLE
+excl-members: RIPE::AS-EXAMPLE
+source: RIPE
+</pre>
+</div>
+<figcaption><a href="#figure-6" class="selfRef">Figure 6</a>:
+<a href="#name-invalid-object-excluding-it" class="selfRef">Invalid object excluding its own primary key</a>
+            </figcaption></figure>
+</div>
+<p id="section-2.3.1-13">When these rules compare primary keys, a range operator is part of the key and <span class="bcp14">MUST</span> be compared as written, so <code>*::RS-EXAMPLE</code> and <code>RIPE::RS-EXAMPLE^+</code> are different keys.<a href="#section-2.3.1-13" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="no-membership-scope-or-existence-requirement">
@@ -1641,24 +1681,24 @@ excl-members: RIPE::AS-EXAMPLE
 <p id="section-3-5">When considering if an as-set or route-set is excluded, a resolver compares the registry and primary key:<a href="#section-3-5" class="pilcrow">¶</a></p>
 <ol start="1" type="1" class="normal type-1" id="section-3-6">
 <li id="section-3-6.1">
-          <p id="section-3-6.1.1">A registry-scoped key in <code>src-members</code> (<span>[<a href="#I-D.ietf-grow-rpsl-registry-scoped-members" class="cite xref">I-D.ietf-grow-rpsl-registry-scoped-members</a>]</span>) <span class="bcp14">MUST</span> match a registry-scoped <code>excl-members</code> key exactly.<a href="#section-3-6.1.1" class="pilcrow">¶</a></p>
+          <p id="section-3-6.1.1">A registry-scoped key in <code>src-members</code> (<span>[<a href="#I-D.ietf-grow-rpsl-registry-scoped-members" class="cite xref">I-D.ietf-grow-rpsl-registry-scoped-members</a>]</span>) <span class="bcp14">MUST</span> match a registry-scoped <code>excl-members</code> key exactly, or a wildcard <code>excl-members</code> key (<code>*::</code> followed by the same primary key), which matches in any registry.<a href="#section-3-6.1.1" class="pilcrow">¶</a></p>
 </li>
         <li id="section-3-6.2">
-          <p id="section-3-6.2.1">An <code>(mp-)members</code> entry has no registry scope. To match it, a resolver <span class="bcp14">MUST</span> follow its established source preference to determine from which source it would include it, and then compare that to the exclusions.<a href="#section-3-6.2.1" class="pilcrow">¶</a></p>
+          <p id="section-3-6.2.1">An <code>(mp-)members</code> entry has no registry scope. To match it, a resolver <span class="bcp14">MUST</span> follow its established source preference to determine from which source it would include it, and then compare that to the exclusions. A wildcard <code>excl-members</code> key matches such an entry regardless of which source would be chosen.<a href="#section-3-6.2.1" class="pilcrow">¶</a></p>
 </li>
         <li id="section-3-6.3">
           <p id="section-3-6.3.1">Where <code>src-members</code> and <code>(mp-)members</code> on the same object list the same primary key, only the <code>src-members</code> entry is included, as required by <span>[<a href="#I-D.ietf-grow-rpsl-registry-scoped-members" class="cite xref">I-D.ietf-grow-rpsl-registry-scoped-members</a>]</span>, and only it is compared against <code>excl-members</code>.<a href="#section-3-6.3.1" class="pilcrow">¶</a></p>
 </li>
       </ol>
 <p id="section-3-7">When a reference matches an exclusion, it <span class="bcp14">MUST NOT</span> be followed. The resolver <span class="bcp14">MUST NOT</span> instead attempt to resolve that reference in another registry.<a href="#section-3-7" class="pilcrow">¶</a></p>
-<p id="section-3-8">A set that exists under the same primary key in several registries is therefore only excluded for the registries that <code>excl-members</code> explicitly lists. An exclusion of <code>IRR-A::AS-EXAMPLE</code> has no effect on a reference that, under the resolver's source order, resolves to <code>AS-EXAMPLE</code> in IRR-B.<a href="#section-3-8" class="pilcrow">¶</a></p>
+<p id="section-3-8">A set that exists under the same primary key in several registries is therefore only excluded for the registries that <code>excl-members</code> explicitly lists. An exclusion of <code>IRR-A::AS-EXAMPLE</code> has no effect on a reference that, under the resolver's source order, resolves to <code>AS-EXAMPLE</code> in IRR-B. A wildcard entry <code>*::AS-EXAMPLE</code> instead matches a reference to <code>AS-EXAMPLE</code> in any registry.<a href="#section-3-8" class="pilcrow">¶</a></p>
 <div id="matching-address-prefixes-and-range-operators">
 <section id="section-3.1">
         <h3 id="name-matching-address-prefixes-a">
 <a href="#section-3.1" class="section-number selfRef">3.1. </a><a href="#name-matching-address-prefixes-a" class="section-name selfRef">Matching Address Prefixes and Range Operators</a>
         </h3>
 <p id="section-3.1-1">An <code>excl-members</code> entry containing address prefix, is compared with each member as written, including any range operator. The address <span class="bcp14">MUST</span> be compared after converting it to the text representation of <span>[<a href="#RFC5952" class="cite xref">RFC5952</a>]</span>, so that <code>2001:DB8:0::/32</code> and <code>2001:db8::/32</code> are equal. The prefix length and the range operator <span class="bcp14">MUST</span> be compared as written. A resolver <span class="bcp14">MUST NOT</span> evaluate range operators when comparing. This means an <code>excl-members</code> entry <code>192.0.2.0/24^+</code> excludes a member <code>192.0.2.0/24^+</code>, but not <code>192.0.2.0/24</code>, <code>192.0.2.0/25</code> or <code>192.0.2.0/24^24-32</code>, even though some of these are an equivalent notation.<a href="#section-3.1-1" class="pilcrow">¶</a></p>
-<p id="section-3.1-2">A range operator on a route-set key in <code>excl-members</code> is compared in the same way. <code>RIPE::RS-EXAMPLE^+</code> excludes a <code>src-members</code> reference written as <code>RIPE::RS-EXAMPLE^+</code>, but not one written as <code>RIPE::RS-EXAMPLE</code>.<a href="#section-3.1-2" class="pilcrow">¶</a></p>
+<p id="section-3.1-2">A range operator on a route-set key in <code>excl-members</code> is compared in the same way. <code>RIPE::RS-EXAMPLE^+</code> excludes a <code>src-members</code> reference written as <code>RIPE::RS-EXAMPLE^+</code>, but not one written as <code>RIPE::RS-EXAMPLE</code>. The same applies to a wildcard key with a range operator: <code>*::RS-EXAMPLE^+</code> excludes a reference written as <code>RIPE::RS-EXAMPLE^+</code> or <code>ARIN::RS-EXAMPLE^+</code>, but not one written as <code>RIPE::RS-EXAMPLE</code>.<a href="#section-3.1-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="exclusions-on-an-as-set">
@@ -1667,9 +1707,9 @@ excl-members: RIPE::AS-EXAMPLE
 <a href="#section-3.2" class="section-number selfRef">3.2. </a><a href="#name-exclusions-on-an-as-set" class="section-name selfRef">Exclusions on an as-set</a>
         </h3>
 <p id="section-3.2-1">When <code>excl-members</code> is populated on an as-set, a resolver <span class="bcp14">MUST NOT</span> follow a reference to any as-set that <code>excl-members</code> names, and <span class="bcp14">MUST NOT</span> include any AS number it names. The exclusion covers <code>members</code> and <code>src-members</code>, on the as-set that contains it and on every as-set reached through it.<a href="#section-3.2-1" class="pilcrow">¶</a></p>
-<p id="section-3.2-2">Consider the as-sets in <a href="#fig-as-set-unresolved" class="auto internal xref">Figure 4</a>:<a href="#section-3.2-2" class="pilcrow">¶</a></p>
+<p id="section-3.2-2">Consider the as-sets in <a href="#fig-as-set-unresolved" class="auto internal xref">Figure 7</a>:<a href="#section-3.2-2" class="pilcrow">¶</a></p>
 <span id="name-an-example-as-set-hierarchy"></span><div id="fig-as-set-unresolved">
-<figure id="figure-4">
+<figure id="figure-7">
           <div class="lang-rpsl sourcecode" id="section-3.2-3.1">
 <pre>
 as-set: AS-EXAMPLE-A1
@@ -1691,7 +1731,7 @@ members: AS64503
 source: RIPE
 </pre>
 </div>
-<figcaption><a href="#figure-4" class="selfRef">Figure 4</a>:
+<figcaption><a href="#figure-7" class="selfRef">Figure 7</a>:
 <a href="#name-an-example-as-set-hierarchy" class="selfRef">An example as-set hierarchy</a>
           </figcaption></figure>
 </div>
@@ -1716,9 +1756,9 @@ source: RIPE
         </h3>
 <p id="section-3.3-1">When <code>excl-members</code> is populated on a route-set, a resolver <span class="bcp14">MUST NOT</span> follow a reference to any as-set or route-set that <code>excl-members</code> names, and <span class="bcp14">MUST NOT</span> include any address prefix it names. The exclusion covers <code>(mp-)members</code> and <code>src-members</code> on the route-set that contains it and on every route-set reached through it, and <code>members</code> and <code>src-members</code> on every as-set reached through it.<a href="#section-3.3-1" class="pilcrow">¶</a></p>
 <p id="section-3.3-2">Per <span><a href="https://rfc-editor.org/rfc/rfc2622#section-5.3" class="relref">Section 5.3</a> of [<a href="#RFC2622" class="cite xref">RFC2622</a>]</span>, a <code>(mp-)members</code> or <code>src-members</code> entry naming an AS number stands for the routes originated by that AS. Where <code>excl-members</code> lists that AS number, a resolver <span class="bcp14">MUST NOT</span> expand such an entry. The resolver does not re-examine the origin of prefixes reached by other references.<a href="#section-3.3-2" class="pilcrow">¶</a></p>
-<p id="section-3.3-3">Consider the route-sets in <a href="#fig-route-set-unresolved" class="auto internal xref">Figure 5</a>:<a href="#section-3.3-3" class="pilcrow">¶</a></p>
+<p id="section-3.3-3">Consider the route-sets in <a href="#fig-route-set-unresolved" class="auto internal xref">Figure 8</a>:<a href="#section-3.3-3" class="pilcrow">¶</a></p>
 <span id="name-an-example-route-set-hierar"></span><div id="fig-route-set-unresolved">
-<figure id="figure-5">
+<figure id="figure-8">
           <div class="lang-rpsl sourcecode" id="section-3.3-4.1">
 <pre>
 route-set: RS-EXAMPLE-A1
@@ -1741,7 +1781,7 @@ mp-members: 2001:db8:8000::/33
 source: RIPE
 </pre>
 </div>
-<figcaption><a href="#figure-5" class="selfRef">Figure 5</a>:
+<figcaption><a href="#figure-8" class="selfRef">Figure 8</a>:
 <a href="#name-an-example-route-set-hierar" class="selfRef">An example route-set hierarchy</a>
           </figcaption></figure>
 </div>
@@ -1762,9 +1802,9 @@ source: RIPE
 <a href="#section-3.4" class="section-number selfRef">3.4. </a><a href="#name-multiple-paths-to-a-set" class="section-name selfRef">Multiple Paths to a Set</a>
         </h3>
 <p id="section-3.4-1">The exclusions of each object on the way accumulate as resolution descends. An implementation may therefore have to track several collections of exclusions at once, one for each path it is currently following, rather than a single one for the whole resolution.<a href="#section-3.4-1" class="pilcrow">¶</a></p>
-<p id="section-3.4-2">Consider the as-sets in <a href="#fig-scope-unresolved" class="auto internal xref">Figure 6</a>, in which AS-EXAMPLE-C2 can be reached both through AS-EXAMPLE-B1 and through AS-EXAMPLE-B2:<a href="#section-3.4-2" class="pilcrow">¶</a></p>
+<p id="section-3.4-2">Consider the as-sets in <a href="#fig-scope-unresolved" class="auto internal xref">Figure 9</a>, in which AS-EXAMPLE-C2 can be reached both through AS-EXAMPLE-B1 and through AS-EXAMPLE-B2:<a href="#section-3.4-2" class="pilcrow">¶</a></p>
 <span id="name-an-as-set-hierarchy-in-whic"></span><div id="fig-scope-unresolved">
-<figure id="figure-6">
+<figure id="figure-9">
           <div class="lang-rpsl sourcecode" id="section-3.4-3.1">
 <pre>
 as-set: AS-EXAMPLE-A1
@@ -1790,7 +1830,7 @@ members: AS64504
 source: RIPE
 </pre>
 </div>
-<figcaption><a href="#figure-6" class="selfRef">Figure 6</a>:
+<figcaption><a href="#figure-9" class="selfRef">Figure 9</a>:
 <a href="#name-an-as-set-hierarchy-in-whic" class="selfRef">An as-set hierarchy in which AS-EXAMPLE-C2 can be reached two ways</a>
           </figcaption></figure>
 </div>
