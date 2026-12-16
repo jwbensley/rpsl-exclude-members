@@ -119,7 +119,7 @@ The terms upstream, downstream, peer and transit provider are used as defined in
 
 ## The as-set Class
 
-On an as-set, `excl-members` uses almost the same syntax as `members` ({{Section 5.1 of RFC2622}}): one or more AS numbers or as-set primary keys. The only difference is that an as-set key MUST be prefixed with a registry name and a double colon, for example `EXAMPLE::`. This removes the ambiguity of as-set primary keys without a registry scope, described in {{I-D.ietf-grow-rpsl-registry-scoped-members}}.
+On an as-set, `excl-members` uses almost the same syntax as `members` ({{Section 5.1 of RFC2622}}): one or more AS numbers or as-set primary keys. The only difference is that an as-set key MUST be prefixed with a registry name and a double colon, for example `EXAMPLE::`. This removes the ambiguity of as-set primary keys without a registry scope, described in {{I-D.ietf-grow-rpsl-registry-scoped-members}}. The registry name MAY instead be the wildcard `*`, for example `*::AS-EXAMPLE`, which excludes the named as-set in every registry ({{wildcard}}).
 
 {:vspace}
 Attribute:
@@ -133,7 +133,7 @@ Type:
 
 ## The route-set Class
 
-On a route-set, `excl-members` uses almost the same syntax as `mp-members` ({{Section 4.2 of RFC4012}}, which extends {{Sections 5.2 and 5.3 of RFC2622}}): one or more IPv4 or IPv6 address prefixes, AS numbers, as-set primary keys, or route-set primary keys. An address prefix or route-set key may be followed by a range operator. An as-set or route-set key MUST be prefixed with a registry name and a double colon, for example `EXAMPLE::`, for the same reason as on the as-set class.
+On a route-set, `excl-members` uses almost the same syntax as `mp-members` ({{Section 4.2 of RFC4012}}, which extends {{Sections 5.2 and 5.3 of RFC2622}}): one or more IPv4 or IPv6 address prefixes, AS numbers, as-set primary keys, or route-set primary keys. An address prefix or route-set key may be followed by a range operator. An as-set or route-set key MUST be prefixed with a registry name and a double colon, for example `EXAMPLE::`, for the same reason as on the as-set class. As on the as-set class, the registry name MAY instead be the wildcard `*`, for example `*::RS-EXAMPLE` ({{wildcard}}).
 
 {:vspace}
 Attribute:
@@ -149,9 +149,9 @@ Type:
 
 When an authoritative IRR registry processes the creation or update of an as-set or route-set with an `excl-members` attribute, it MUST validate the attribute's contents.
 
-### Registry Scopes and Duplicate Keys
+### Registry Scopes and Duplicate Keys {#wildcard}
 
-Every reference to an as-set or route-set in `excl-members` MUST contain a registry scope. AS numbers are globally unique and are written without one. An `excl-members` attribute MAY contain multiple keys that are identical with their registry scopes removed:
+Every reference to an as-set or route-set in `excl-members` MUST contain a registry scope. AS numbers and address prefixes are globally unique, so they are always written without a registry scope. An `excl-members` attribute MAY contain multiple keys that are identical with their registry scopes removed:
 
 ~~~~ rpsl
 excl-members: RIPE::AS-EXAMPLE, ARIN::AS-EXAMPLE
@@ -160,7 +160,21 @@ excl-members: RIPE::AS-EXAMPLE, ARIN::AS-EXAMPLE
 
 Each exclusion applies only to the named registry. Resolvers compare an `excl-members` key against the registry and primary key of the object a reference resolves to, as described in {{resolver}}.
 
-IRR registry software MUST also reject an object where `excl-members` and `src-members` contain an identical key with an identical registry scope:
+The registry scope MAY instead be the wildcard `*`, which excludes the named as-set or route-set in every registry:
+
+~~~~ rpsl
+excl-members: *::AS-EXAMPLE
+~~~~
+{: #fig-wildcard title='Valid object fragment excluding an as-set in every registry'}
+
+If an `excl-members` attribute contains a wildcard entry, it MUST NOT also contain another entry for the same primary key with any other registry scope, because the wildcard already covers every registry:
+
+~~~~ rpsl
+excl-members: *::AS-EXAMPLE, RIPE::AS-EXAMPLE
+~~~~
+{: #fig-invalid-wildcard-duplicate title='Invalid object fragment combining a wildcard with another entry for the same RPSL primary key'}
+
+IRR registry software MUST also reject an object where `excl-members` and `src-members` contain an identical key with an identical registry scope, or where `excl-members` contains a wildcard entry and `src-members` or `(mp-)members` on the same object includes the same primary key. In other words, an object cannot include a member and then immediately exclude it:
 
 ~~~~ rpsl
 members: AS-EXAMPLE
@@ -169,7 +183,19 @@ excl-members: RIPE::AS-EXAMPLE
 ~~~~
 {: #fig-invalid-same-key title='Invalid object fragment including and excluding the same scoped key'}
 
-This object would include a member and immediately exclude it again, which is meaningless and likely a mistake. The same key with different registry scopes is permitted, e.g. `src-members: RIPE::AS-EXAMPLE` with `excl-members: ARIN::AS-EXAMPLE`.
+The same key with different registry scopes is permitted, e.g. `src-members: RIPE::AS-EXAMPLE` with `excl-members: ARIN::AS-EXAMPLE`.
+
+An `excl-members` entry MUST NOT name the object's own primary key, neither with the object's own source as the registry scope nor with the wildcard `*`. In other words, an object cannot exclude itself:
+
+~~~~ rpsl
+as-set: AS-EXAMPLE
+excl-members: *::AS-EXAMPLE
+excl-members: RIPE::AS-EXAMPLE
+source: RIPE
+~~~~
+{: #fig-invalid-self-exclusion title='Invalid object excluding its own primary key'}
+
+When these rules compare primary keys, a range operator is part of the key and MUST be compared as written, so `*::RS-EXAMPLE` and `RIPE::RS-EXAMPLE^+` are different keys.
 
 ### No Membership, Scope or Existence Requirement
 
@@ -191,19 +217,19 @@ The result of resolving a set MUST NOT depend on the order in which an implement
 
 When considering if an as-set or route-set is excluded, a resolver compares the registry and primary key:
 
-1. A registry-scoped key in `src-members` ({{I-D.ietf-grow-rpsl-registry-scoped-members}}) MUST match a registry-scoped `excl-members` key exactly.
-1. An `(mp-)members` entry has no registry scope. To match it, a resolver MUST follow its established source preference to determine from which source it would include it, and then compare that to the exclusions.
+1. A registry-scoped key in `src-members` ({{I-D.ietf-grow-rpsl-registry-scoped-members}}) MUST match a registry-scoped `excl-members` key exactly, or a wildcard `excl-members` key (`*::` followed by the same primary key), which matches in any registry.
+1. An `(mp-)members` entry has no registry scope. To match it, a resolver MUST follow its established source preference to determine from which source it would include it, and then compare that to the exclusions. A wildcard `excl-members` key matches such an entry regardless of which source would be chosen.
 1. Where `src-members` and `(mp-)members` on the same object list the same primary key, only the `src-members` entry is included, as required by {{I-D.ietf-grow-rpsl-registry-scoped-members}}, and only it is compared against `excl-members`.
 
 When a reference matches an exclusion, it MUST NOT be followed. The resolver MUST NOT instead attempt to resolve that reference in another registry.
 
-A set that exists under the same primary key in several registries is therefore only excluded for the registries that `excl-members` explicitly lists. An exclusion of `IRR-A::AS-EXAMPLE` has no effect on a reference that, under the resolver's source order, resolves to `AS-EXAMPLE` in IRR-B.
+A set that exists under the same primary key in several registries is therefore only excluded for the registries that `excl-members` explicitly lists. An exclusion of `IRR-A::AS-EXAMPLE` has no effect on a reference that, under the resolver's source order, resolves to `AS-EXAMPLE` in IRR-B. A wildcard entry `*::AS-EXAMPLE` instead matches a reference to `AS-EXAMPLE` in any registry.
 
 ## Matching Address Prefixes and Range Operators
 
 An `excl-members` entry containing address prefix, is compared with each member as written, including any range operator. The address MUST be compared after converting it to the text representation of {{RFC5952}}, so that `2001:DB8:0::/32` and `2001:db8::/32` are equal. The prefix length and the range operator MUST be compared as written. A resolver MUST NOT evaluate range operators when comparing. This means an `excl-members` entry `192.0.2.0/24^+` excludes a member `192.0.2.0/24^+`, but not `192.0.2.0/24`, `192.0.2.0/25` or `192.0.2.0/24^24-32`, even though some of these are an equivalent notation.
 
-A range operator on a route-set key in `excl-members` is compared in the same way. `RIPE::RS-EXAMPLE^+` excludes a `src-members` reference written as `RIPE::RS-EXAMPLE^+`, but not one written as `RIPE::RS-EXAMPLE`.
+A range operator on a route-set key in `excl-members` is compared in the same way. `RIPE::RS-EXAMPLE^+` excludes a `src-members` reference written as `RIPE::RS-EXAMPLE^+`, but not one written as `RIPE::RS-EXAMPLE`. The same applies to a wildcard key with a range operator: `*::RS-EXAMPLE^+` excludes a reference written as `RIPE::RS-EXAMPLE^+` or `ARIN::RS-EXAMPLE^+`, but not one written as `RIPE::RS-EXAMPLE`.
 
 ## Exclusions on an as-set
 
