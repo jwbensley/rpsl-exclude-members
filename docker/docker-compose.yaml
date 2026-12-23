@@ -1,5 +1,6 @@
+name: rpsl-exclude-members
 services:
-  render:
+  render-excl:
     build:
       context: .
     ports:
