@@ -140,7 +140,7 @@ Attribute:
 : `excl-members`
 
 Value:
-: list of (\[`ipv4-address-prefix-range`\] or \[`ipv6-address-prefix-range`\] or \[`registry-name`\]::\[`route-set-name`\] or \[`registry-name`\]::\[`as-set-name`\] or \[`as-number`\] or \[`registry-name`\]::\[`route-set-name`\]\[`range-operator`\])
+: list of (\[`ipv4-address-prefix-range`\] or \[`ipv6-address-prefix-range`\] or \[`registry-name`\]::\[`as-set-name`\] or \[`as-number`\] or \[`registry-name`\]::\[`route-set-name`\]\[`range-operator`\])
 
 Type:
 : optional, multi-valued
@@ -227,9 +227,11 @@ A set that exists under the same primary key in several registries is therefore 
 
 ## Matching Address Prefixes and Range Operators
 
-An `excl-members` entry containing address prefix, is compared with each member as written, including any range operator. The address MUST be compared after converting it to the text representation of {{RFC5952}}, so that `2001:DB8:0::/32` and `2001:db8::/32` are equal. The prefix length and the range operator MUST be compared as written. A resolver MUST NOT evaluate range operators when comparing. This means an `excl-members` entry `192.0.2.0/24^+` excludes a member `192.0.2.0/24^+`, but not `192.0.2.0/24`, `192.0.2.0/25` or `192.0.2.0/24^24-32`, even though some of these are an equivalent notation.
+A resolver MUST compare range operators as written and MUST NOT evaluate them. For an IPv6 address prefix, it MUST use the {{RFC5952}} form of the address. It then compares the prefix length and range operator as written. `192.0.2.0/24^+` excludes only `192.0.2.0/24^+`. It does not exclude `192.0.2.0/24`, `192.0.2.0/25`, or `192.0.2.0/24^24-32`, even though some of these notations are equivalent.
 
-A range operator on a route-set key in `excl-members` is compared in the same way. `RIPE::RS-EXAMPLE^+` excludes a `src-members` reference written as `RIPE::RS-EXAMPLE^+`, but not one written as `RIPE::RS-EXAMPLE`. The same applies to a wildcard key with a range operator: `*::RS-EXAMPLE^+` excludes a reference written as `RIPE::RS-EXAMPLE^+` or `ARIN::RS-EXAMPLE^+`, but not one written as `RIPE::RS-EXAMPLE`.
+For a route-set key, the set name and range operator MUST match. The registry MUST also match, unless the exclusion uses `*::`. `RIPE::RS-EXAMPLE^+` excludes `src-members: RIPE::RS-EXAMPLE^+`. It also excludes `(mp-)members: RS-EXAMPLE^+` when source preference selects an object from RIPE. It does not exclude a reference with a different range operator or without a range operator. An unscoped reference that resolves to another registry is not excluded either.
+
+For a wildcard, any registry matches. The set name and range operator MUST still match.
 
 ## Exclusions on an as-set
 
