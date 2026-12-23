@@ -22,7 +22,7 @@
     Jinja2 3.1.6
     lxml 6.2.1
     natsort 8.4.0
-    platformdirs 4.15.1
+    platformdirs 4.16.0
     pycountry 26.2.16
     PyYAML 6.0.5
     requests 2.34.2
@@ -1228,7 +1228,7 @@ li > p:last-of-type:only-child {
 </tr></thead>
 <tfoot><tr>
 <td class="left">Bensley &amp; Romijn</td>
-<td class="center">Expires 19 June 2027</td>
+<td class="center">Expires 26 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1244,12 +1244,12 @@ li > p:last-of-type:only-child {
 <a href="https://www.rfc-editor.org/rfc/rfc2622" class="eref">2622</a>, <a href="https://www.rfc-editor.org/rfc/rfc4012" class="eref">4012</a> (if approved)</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-12-16" class="published">16 December 2026</time>
+<time datetime="2026-12-23" class="published">23 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Standards Track</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-06-19">19 June 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-26">26 June 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1287,7 +1287,7 @@ li > p:last-of-type:only-child {
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 19 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 26 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1563,7 +1563,7 @@ appear in all capitals, as shown here.<a href="#section-1.5-1" class="pilcrow">�
           <dd class="break"></dd>
 <dt id="section-2.2-2.3">Value:</dt>
           <dd style="margin-left: 1.5em" id="section-2.2-2.4">
-            <p id="section-2.2-2.4.1">list of ([<code>ipv4-address-prefix-range</code>] or [<code>ipv6-address-prefix-range</code>] or [<code>registry-name</code>]::[<code>route-set-name</code>] or [<code>registry-name</code>]::[<code>as-set-name</code>] or [<code>as-number</code>] or [<code>registry-name</code>]::[<code>route-set-name</code>][<code>range-operator</code>])<a href="#section-2.2-2.4.1" class="pilcrow">¶</a></p>
+            <p id="section-2.2-2.4.1">list of ([<code>ipv4-address-prefix-range</code>] or [<code>ipv6-address-prefix-range</code>] or [<code>registry-name</code>]::[<code>as-set-name</code>] or [<code>as-number</code>] or [<code>registry-name</code>]::[<code>route-set-name</code>][<code>range-operator</code>])<a href="#section-2.2-2.4.1" class="pilcrow">¶</a></p>
 </dd>
           <dd class="break"></dd>
 <dt id="section-2.2-2.5">Type:</dt>
@@ -1697,8 +1697,9 @@ source: RIPE
         <h3 id="name-matching-address-prefixes-a">
 <a href="#section-3.1" class="section-number selfRef">3.1. </a><a href="#name-matching-address-prefixes-a" class="section-name selfRef">Matching Address Prefixes and Range Operators</a>
         </h3>
-<p id="section-3.1-1">An <code>excl-members</code> entry containing address prefix, is compared with each member as written, including any range operator. The address <span class="bcp14">MUST</span> be compared after converting it to the text representation of <span>[<a href="#RFC5952" class="cite xref">RFC5952</a>]</span>, so that <code>2001:DB8:0::/32</code> and <code>2001:db8::/32</code> are equal. The prefix length and the range operator <span class="bcp14">MUST</span> be compared as written. A resolver <span class="bcp14">MUST NOT</span> evaluate range operators when comparing. This means an <code>excl-members</code> entry <code>192.0.2.0/24^+</code> excludes a member <code>192.0.2.0/24^+</code>, but not <code>192.0.2.0/24</code>, <code>192.0.2.0/25</code> or <code>192.0.2.0/24^24-32</code>, even though some of these are an equivalent notation.<a href="#section-3.1-1" class="pilcrow">¶</a></p>
-<p id="section-3.1-2">A range operator on a route-set key in <code>excl-members</code> is compared in the same way. <code>RIPE::RS-EXAMPLE^+</code> excludes a <code>src-members</code> reference written as <code>RIPE::RS-EXAMPLE^+</code>, but not one written as <code>RIPE::RS-EXAMPLE</code>. The same applies to a wildcard key with a range operator: <code>*::RS-EXAMPLE^+</code> excludes a reference written as <code>RIPE::RS-EXAMPLE^+</code> or <code>ARIN::RS-EXAMPLE^+</code>, but not one written as <code>RIPE::RS-EXAMPLE</code>.<a href="#section-3.1-2" class="pilcrow">¶</a></p>
+<p id="section-3.1-1">A resolver <span class="bcp14">MUST</span> compare range operators as written and <span class="bcp14">MUST NOT</span> evaluate them. For an IPv6 address prefix, it <span class="bcp14">MUST</span> use the <span>[<a href="#RFC5952" class="cite xref">RFC5952</a>]</span> form of the address. It then compares the prefix length and range operator as written. <code>192.0.2.0/24^+</code> excludes only <code>192.0.2.0/24^+</code>. It does not exclude <code>192.0.2.0/24</code>, <code>192.0.2.0/25</code>, or <code>192.0.2.0/24^24-32</code>, even though some of these notations are equivalent.<a href="#section-3.1-1" class="pilcrow">¶</a></p>
+<p id="section-3.1-2">For a route-set key, the set name and range operator <span class="bcp14">MUST</span> match. The registry <span class="bcp14">MUST</span> also match, unless the exclusion uses <code>*::</code>. <code>RIPE::RS-EXAMPLE^+</code> excludes <code>src-members: RIPE::RS-EXAMPLE^+</code>. It also excludes <code>(mp-)members: RS-EXAMPLE^+</code> when source preference selects an object from RIPE. It does not exclude a reference with a different range operator or without a range operator. An unscoped reference that resolves to another registry is not excluded either.<a href="#section-3.1-2" class="pilcrow">¶</a></p>
+<p id="section-3.1-3">For a wildcard, any registry matches. The set name and range operator <span class="bcp14">MUST</span> still match.<a href="#section-3.1-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="exclusions-on-an-as-set">
@@ -1945,7 +1946,7 @@ document.<a href="#section-6-1" class="pilcrow">¶</a></p>
 <dd class="break"></dd>
 <dt id="I-D.ietf-sidrops-aspa-verification">[I-D.ietf-sidrops-aspa-verification]</dt>
         <dd>
-<span class="refAuthor">Azimov, A.</span>, <span class="refAuthor">Bogomazov, E.</span>, <span class="refAuthor">Bush, R.</span>, <span class="refAuthor">Patel, K.</span>, <span class="refAuthor">Snijders, J.</span>, and <span class="refAuthor">K. Sriram</span>, <span class="refTitle">"BGP AS_PATH Validation Based on Autonomous System Provider Authorization (ASPA) Objects"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-sidrops-aspa-verification-33</span>, <time datetime="2026-12-06" class="refDate">6 December 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-sidrops-aspa-verification-33">https://datatracker.ietf.org/doc/html/draft-ietf-sidrops-aspa-verification-33</a>&gt;</span>. </dd>
+<span class="refAuthor">Azimov, A.</span>, <span class="refAuthor">Bogomazov, E.</span>, <span class="refAuthor">Bush, R.</span>, <span class="refAuthor">Patel, K.</span>, <span class="refAuthor">Snijders, J.</span>, and <span class="refAuthor">K. Sriram</span>, <span class="refTitle">"BGP AS_PATH Validation Based on Autonomous System Provider Authorization (ASPA) Objects"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-sidrops-aspa-verification-34</span>, <time datetime="2026-12-17" class="refDate">17 December 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-sidrops-aspa-verification-34">https://datatracker.ietf.org/doc/html/draft-ietf-sidrops-aspa-verification-34</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="I-D.ietf-grow-routing-ops-terms">[I-D.ietf-grow-routing-ops-terms]</dt>
       <dd>
