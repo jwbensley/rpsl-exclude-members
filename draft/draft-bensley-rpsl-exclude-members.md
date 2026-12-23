@@ -140,7 +140,7 @@ Attribute:
 : `excl-members`
 
 Value:
-: list of (\[`ipv4-address-prefix-range`\] or \[`ipv6-address-prefix-range`\] or \[`registry-name`\]::\[`route-set-name`\] or \[`registry-name`\]::\[`as-set-name`\] or \[`as-number`\] or \[`registry-name`\]::\[`route-set-name`\]\[`range-operator`\])
+: list of (\[`ipv4-address-prefix-range`\] or \[`ipv6-address-prefix-range`\] or \[`registry-name`\]::\[`as-set-name`\] or \[`as-number`\] or \[`registry-name`\]::\[`route-set-name`\]\[`range-operator`\])
 
 Type:
 : optional, multi-valued
